@@ -1,14 +1,14 @@
 {
   "repository": "TheMyxa/telegram-parser",
-  "collected_at": "2026-11-30T19:35:00.450791+00:00",
+  "collected_at": "2026-12-02T03:15:24.506682+00:00",
   "period": "last_14_days",
   "views": {
-    "count": 246,
-    "uniques": 136
+    "count": 243,
+    "uniques": 133
   },
   "clones": {
-    "count": 275,
-    "uniques": 132
+    "count": 260,
+    "uniques": 124
   },
   "top_referrers": [
     {
@@ -27,11 +27,6 @@
       "uniques": 1
     },
     {
-      "referrer": "Google",
-      "count": 1,
-      "uniques": 1
-    },
-    {
       "referrer": "noref.site",
       "count": 1,
       "uniques": 1
@@ -46,8 +41,8 @@
     {
       "path": "/TheMyxa/telegram-parser",
       "title": "Overview",
-      "count": 166,
-      "uniques": 125
+      "count": 164,
+      "uniques": 123
     },
     {
       "path": "/TheMyxa/telegram-parser/blob/master/README_ru.md",
@@ -66,12 +61,6 @@
       "title": "/releases",
       "count": 4,
       "uniques": 4
-    },
-    {
-      "path": "/themyxa/telegram-parser",
-      "title": "Overview",
-      "count": 4,
-      "uniques": 3
     },
     {
       "path": "/TheMyxa/telegram-parser/tree/star-history",
@@ -102,6 +91,12 @@
       "title": "/tree/master/telegram",
       "count": 3,
       "uniques": 3
+    },
+    {
+      "path": "/TheMyxa/telegram-parser/blob/master/README_cn.md",
+      "title": "/blob/master/README_cn.md",
+      "count": 3,
+      "uniques": 2
     }
   ]
 }
