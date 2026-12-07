@@ -1,25 +1,25 @@
 {
   "repository": "TheMyxa/telegram-parser",
-  "collected_at": "2026-12-06T15:51:23.978879+00:00",
+  "collected_at": "2026-12-07T19:59:34.792192+00:00",
   "period": "last_14_days",
   "views": {
-    "count": 177,
-    "uniques": 109
+    "count": 186,
+    "uniques": 113
   },
   "clones": {
-    "count": 262,
-    "uniques": 148
+    "count": 275,
+    "uniques": 155
   },
   "top_referrers": [
     {
       "referrer": "habr.com",
-      "count": 9,
-      "uniques": 8
+      "count": 10,
+      "uniques": 9
     },
     {
       "referrer": "github.com",
-      "count": 5,
-      "uniques": 5
+      "count": 6,
+      "uniques": 6
     },
     {
       "referrer": "perplexity.ai",
@@ -31,20 +31,14 @@
     {
       "path": "/TheMyxa/telegram-parser",
       "title": "Overview",
-      "count": 123,
-      "uniques": 95
+      "count": 131,
+      "uniques": 100
     },
     {
       "path": "/TheMyxa/telegram-parser/blob/master/README_ru.md",
       "title": "/blob/master/README_ru.md",
-      "count": 6,
-      "uniques": 6
-    },
-    {
-      "path": "/TheMyxa/telegram-parser/releases",
-      "title": "/releases",
-      "count": 4,
-      "uniques": 4
+      "count": 8,
+      "uniques": 8
     },
     {
       "path": "/themyxa/telegram-parser",
@@ -67,6 +61,12 @@
     {
       "path": "/TheMyxa/telegram-parser/blob/master/docs/screenshots/posts.png",
       "title": "/blob/master/docs/screenshots/posts.png",
+      "count": 3,
+      "uniques": 3
+    },
+    {
+      "path": "/TheMyxa/telegram-parser/releases",
+      "title": "/releases",
       "count": 3,
       "uniques": 3
     },
