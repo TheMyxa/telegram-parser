@@ -1,20 +1,20 @@
 {
   "repository": "TheMyxa/telegram-parser",
-  "collected_at": "2026-12-10T23:15:16.874777+00:00",
+  "collected_at": "2026-12-11T23:47:29.448906+00:00",
   "period": "last_14_days",
   "views": {
-    "count": 162,
-    "uniques": 88
+    "count": 161,
+    "uniques": 86
   },
   "clones": {
-    "count": 257,
-    "uniques": 154
+    "count": 249,
+    "uniques": 152
   },
   "top_referrers": [
     {
       "referrer": "habr.com",
-      "count": 10,
-      "uniques": 9
+      "count": 9,
+      "uniques": 8
     },
     {
       "referrer": "github.com",
@@ -32,19 +32,19 @@
       "path": "/TheMyxa/telegram-parser",
       "title": "Overview",
       "count": 104,
-      "uniques": 77
+      "uniques": 76
+    },
+    {
+      "path": "/TheMyxa/telegram-parser/blob/master/README_ru.md",
+      "title": "/blob/master/README_ru.md",
+      "count": 9,
+      "uniques": 8
     },
     {
       "path": "/TheMyxa/telegram-parser/stargazers",
       "title": "/stargazers",
       "count": 8,
       "uniques": 1
-    },
-    {
-      "path": "/TheMyxa/telegram-parser/blob/master/README_ru.md",
-      "title": "/blob/master/README_ru.md",
-      "count": 7,
-      "uniques": 7
     },
     {
       "path": "/TheMyxa/telegram-parser/blob/star-history/assets/star-history-dark.svg",
