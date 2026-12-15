@@ -1,0 +1,27 @@
+[
+  {
+    "referrer": "github.com",
+    "count": 10,
+    "uniques": 10
+  },
+  {
+    "referrer": "habr.com",
+    "count": 9,
+    "uniques": 6
+  },
+  {
+    "referrer": "chatgpt.com",
+    "count": 2,
+    "uniques": 2
+  },
+  {
+    "referrer": "yandex.ru",
+    "count": 2,
+    "uniques": 2
+  },
+  {
+    "referrer": "Google",
+    "count": 1,
+    "uniques": 1
+  }
+]
