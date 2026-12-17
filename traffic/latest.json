@@ -1,30 +1,30 @@
 {
   "repository": "TheMyxa/telegram-parser",
-  "collected_at": "2026-12-16T17:26:55.000548+00:00",
+  "collected_at": "2026-12-17T13:35:06.628377+00:00",
   "period": "last_14_days",
   "views": {
-    "count": 192,
-    "uniques": 116
+    "count": 203,
+    "uniques": 125
   },
   "clones": {
-    "count": 298,
-    "uniques": 181
+    "count": 301,
+    "uniques": 179
   },
   "top_referrers": [
     {
       "referrer": "github.com",
-      "count": 15,
-      "uniques": 13
+      "count": 16,
+      "uniques": 14
     },
     {
       "referrer": "habr.com",
-      "count": 11,
-      "uniques": 9
+      "count": 12,
+      "uniques": 10
     },
     {
       "referrer": "chatgpt.com",
-      "count": 3,
-      "uniques": 3
+      "count": 4,
+      "uniques": 4
     },
     {
       "referrer": "yandex.ru",
@@ -46,8 +46,8 @@
     {
       "path": "/TheMyxa/telegram-parser",
       "title": "Overview",
-      "count": 141,
-      "uniques": 108
+      "count": 151,
+      "uniques": 117
     },
     {
       "path": "/TheMyxa/telegram-parser/blob/master/README_ru.md",
