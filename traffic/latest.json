@@ -1,25 +1,25 @@
 {
   "repository": "TheMyxa/telegram-parser",
-  "collected_at": "2026-12-17T13:35:06.628377+00:00",
+  "collected_at": "2026-12-18T13:08:12.085688+00:00",
   "period": "last_14_days",
   "views": {
-    "count": 203,
-    "uniques": 125
+    "count": 223,
+    "uniques": 133
   },
   "clones": {
-    "count": 301,
-    "uniques": 179
+    "count": 286,
+    "uniques": 176
   },
   "top_referrers": [
     {
       "referrer": "github.com",
-      "count": 16,
-      "uniques": 14
+      "count": 20,
+      "uniques": 15
     },
     {
       "referrer": "habr.com",
-      "count": 12,
-      "uniques": 10
+      "count": 13,
+      "uniques": 11
     },
     {
       "referrer": "chatgpt.com",
@@ -46,8 +46,8 @@
     {
       "path": "/TheMyxa/telegram-parser",
       "title": "Overview",
-      "count": 151,
-      "uniques": 117
+      "count": 172,
+      "uniques": 128
     },
     {
       "path": "/TheMyxa/telegram-parser/blob/master/README_ru.md",
@@ -64,19 +64,19 @@
     {
       "path": "/TheMyxa/telegram-parser/blob/star-history/assets/star-history-dark.svg",
       "title": "/blob/star-history/assets/star-history-dark.svg",
-      "count": 5,
+      "count": 6,
       "uniques": 1
     },
     {
       "path": "/TheMyxa/telegram-parser/tree/star-history",
       "title": "/tree/star-history",
-      "count": 4,
+      "count": 5,
       "uniques": 1
     },
     {
       "path": "/TheMyxa/telegram-parser/tree/star-history/assets",
       "title": "/tree/star-history/assets",
-      "count": 4,
+      "count": 5,
       "uniques": 1
     },
     {
