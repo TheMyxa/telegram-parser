@@ -1,14 +1,14 @@
 {
   "repository": "TheMyxa/telegram-parser",
-  "collected_at": "2026-12-18T13:08:12.085688+00:00",
+  "collected_at": "2026-12-19T12:37:16.127400+00:00",
   "period": "last_14_days",
   "views": {
-    "count": 223,
-    "uniques": 133
+    "count": 210,
+    "uniques": 120
   },
   "clones": {
-    "count": 286,
-    "uniques": 176
+    "count": 272,
+    "uniques": 169
   },
   "top_referrers": [
     {
@@ -18,13 +18,13 @@
     },
     {
       "referrer": "habr.com",
-      "count": 13,
-      "uniques": 11
+      "count": 14,
+      "uniques": 12
     },
     {
       "referrer": "chatgpt.com",
-      "count": 4,
-      "uniques": 4
+      "count": 7,
+      "uniques": 5
     },
     {
       "referrer": "yandex.ru",
@@ -40,20 +40,25 @@
       "referrer": "perplexity.ai",
       "count": 1,
       "uniques": 1
+    },
+    {
+      "referrer": "ya.ru",
+      "count": 1,
+      "uniques": 1
     }
   ],
   "popular_paths": [
     {
       "path": "/TheMyxa/telegram-parser",
       "title": "Overview",
-      "count": 172,
-      "uniques": 128
+      "count": 160,
+      "uniques": 116
     },
     {
       "path": "/TheMyxa/telegram-parser/blob/master/README_ru.md",
       "title": "/blob/master/README_ru.md",
-      "count": 8,
-      "uniques": 7
+      "count": 9,
+      "uniques": 8
     },
     {
       "path": "/TheMyxa/telegram-parser/stargazers",
@@ -64,7 +69,7 @@
     {
       "path": "/TheMyxa/telegram-parser/blob/star-history/assets/star-history-dark.svg",
       "title": "/blob/star-history/assets/star-history-dark.svg",
-      "count": 6,
+      "count": 5,
       "uniques": 1
     },
     {
@@ -86,12 +91,6 @@
       "uniques": 3
     },
     {
-      "path": "/TheMyxa/telegram-parser/commits/master",
-      "title": "/commits/master",
-      "count": 2,
-      "uniques": 1
-    },
-    {
       "path": "/TheMyxa/telegram-parser/graphs/traffic",
       "title": "/graphs/traffic",
       "count": 2,
@@ -101,6 +100,12 @@
       "path": "/themyxa/telegram-parser",
       "title": "Overview",
       "count": 2,
+      "uniques": 1
+    },
+    {
+      "path": "/TheMyxa/telegram-parser/blob/master/README_cn.md",
+      "title": "/blob/master/README_cn.md",
+      "count": 1,
       "uniques": 1
     }
   ]
