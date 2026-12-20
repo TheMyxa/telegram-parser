@@ -1,0 +1,37 @@
+[
+  {
+    "referrer": "github.com",
+    "count": 20,
+    "uniques": 15
+  },
+  {
+    "referrer": "habr.com",
+    "count": 19,
+    "uniques": 14
+  },
+  {
+    "referrer": "chatgpt.com",
+    "count": 8,
+    "uniques": 6
+  },
+  {
+    "referrer": "Google",
+    "count": 4,
+    "uniques": 2
+  },
+  {
+    "referrer": "yandex.ru",
+    "count": 2,
+    "uniques": 2
+  },
+  {
+    "referrer": "perplexity.ai",
+    "count": 1,
+    "uniques": 1
+  },
+  {
+    "referrer": "ya.ru",
+    "count": 1,
+    "uniques": 1
+  }
+]
