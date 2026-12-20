@@ -4,7 +4,7 @@
 
 > TG is a local-first Telegram comments exporter and analytics dashboard with incremental updates, Watch mode, a scheduler, LLM analysis and an MCP server.
 
-Current version: `3.0.1`.
+Current version: `3.0.3`.
 
 [Features](#features) · [Quick start](#quick-start) · [Screenshots](#screenshots) · [Configuration](#configuration) · [CLI commands](#cli-commands)
 
@@ -103,6 +103,8 @@ Watch collects events for one second, deduplicates queued posts and processes up
 
 Scheduler starts immediately and repeats every `interval_minutes`. If an export is running, a due run is skipped. Scheduler state is in memory: restarting the dashboard stops scheduling. Run history is persisted in SQLite; old `data/scheduler/` JSON records are imported lazily. Watch is a separate long-running process. Avoid concurrent writers to the same dataset/session.
 
+In the Export tab, choose **Once**, **On a schedule**, or **Watch for updates** to see the relevant options and a summary before starting. Changing the selection does not stop an active schedule or Watch; use its stop button. Incremental export updates the existing archive and rechecks the configured number of older posts. Watch uses its own JSON archive and periodically checks recent posts; the export format and incremental options do not apply to it.
+
 ## Reversible pseudonyms
 
 The default `--anonymize` rules are [anonymization_rules.json](anonymization_rules.json): adjective + animal, for example «Зелёный слон». Names remain stable across Export/Watch restarts, with numeric suffixes on collisions. Scope defaults to a channel; `project` scope is available for a new map. `--anonymizer-file` accepts JSON rules or a legacy text name list.
@@ -128,7 +130,7 @@ Expected HTTP application failures include `error_code` alongside `ok`/`error`; 
 
 ## Local data and access
 
-Do not commit `.env`, sessions, private identity maps, exports, media, analysis, SQLite state or scheduler history. Keep runtime `.gitkeep` files. The dashboard currently has no authentication and Compose publishes port 9595 on all host interfaces; use it only on a trusted local network or bind `127.0.0.1:9595:9595`. `/api/config` can read/write sensitive settings. Static `/data/` access is restricted to `raw`, `content` and `analysis`; `private`, `state` and `scheduler` are not served.
+Do not commit `.env`, sessions, private identity maps, exports, media, analysis, SQLite state or scheduler history. Keep runtime `.gitkeep` files. The dashboard binds to loopback by default, and Compose publishes port 9595 only on `127.0.0.1`. It has no authentication and trusts local programs; network access requires additional access control. The configuration API reports whether secrets are set without returning them; blank secret fields preserve saved values and the delete checkbox removes them. Static `/data/` access is restricted to `raw`, `content` and `analysis`; `private`, `state` and `scheduler` are not served.
 
 ## Project structure and developer checks
 

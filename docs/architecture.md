@@ -70,9 +70,10 @@ from an anonymized export. See [pseudonyms](anonymization.md), [API](api.md) and
   does not itself guarantee connection closure.
 - Private pseudonym-map locking waits synchronously and stale locks require
   manual recovery after checking active writers. Maps are not encrypted.
-- Dashboard binds to all interfaces and has no built-in authentication. Static
-  private paths are blocked, but configuration and mutation API endpoints remain
-  intended for trusted local access.
+- Dashboard defaults to loopback (Compose publishes only on host loopback) and has
+  no built-in authentication. Host/Origin checks and a required POST header limit
+  browser cross-origin requests; other local processes remain trusted. Static private
+  paths are blocked. Network access is not supported without additional access control.
 
 These are implementation limits, not promises of planned behavior. Documentation
 updates do not change runtime code.

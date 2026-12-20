@@ -32,6 +32,15 @@ INT_CONFIG_KEYS = {
     "POSTS_PAUSE_AFTER_POSTS",
     "POSTGRES_PORT",
 }
+SECRET_CONFIG_KEYS = {"API_HASH", "POSTGRES_PASSWORD"}
+
+
+def public_config(config):
+    """Return configuration without exposing stored credentials."""
+    result = {key: value for key, value in config.items() if key not in SECRET_CONFIG_KEYS}
+    for key in SECRET_CONFIG_KEYS:
+        result[key + "_SET"] = bool(config.get(key))
+    return result
 
 
 def ensure_env_file():
@@ -82,12 +91,18 @@ def normalize_config_payload(payload):
         raise ValueError("Config payload must be an object")
 
     normalized = {}
+    clear_secrets = payload.get("clear_secrets", [])
+    if not isinstance(clear_secrets, list) or any(key not in SECRET_CONFIG_KEYS for key in clear_secrets):
+        raise ValueError("Invalid clear_secrets list")
 
     for key in CONFIG_KEYS:
         if key not in payload:
             continue
 
         value = "" if payload[key] is None else str(payload[key]).strip()
+
+        if key in SECRET_CONFIG_KEYS and not value:
+            continue
 
         if "\n" in value or "\r" in value:
             raise ValueError(f"{key} cannot contain new lines")
@@ -99,6 +114,11 @@ def normalize_config_payload(payload):
                 raise ValueError(f"{key} must be an integer") from e
 
         normalized[key] = value
+
+    for key in clear_secrets:
+        if key in normalized:
+            raise ValueError(f"Cannot replace and clear {key} together")
+        normalized[key] = ""
 
     return normalized
 

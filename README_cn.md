@@ -4,7 +4,7 @@
 
 > TG 是本地优先的 Telegram 评论导出与分析工具，支持增量更新、Watch、定时任务、LLM 分析和 MCP 服务器。
 
-当前版本: `3.0.1`.
+当前版本: `3.0.3`.
 
 [功能](#功能) · [快速启动](#快速启动) · [截图](#截图) · [配置](#配置) · [CLI 命令](#cli-命令)
 
@@ -97,6 +97,8 @@ docker compose run --rm -i cli mcp
 
 ## 增量导出、Watch 和 Scheduler
 
+在 Export 页面选择「单次」「按计划」或「持续监控更新」，即可查看相应设置和启动前摘要。切换选项不会停止正在运行的 Scheduler 或 Watch；请使用对应的停止按钮。增量导出会更新现有归档并重新检查指定数量的旧帖子。Watch 使用自己的 JSON 归档并定期检查近期帖子；导出格式和增量选项不适用于 Watch。
+
 增量存档为 `data/raw/<channel>_dataset.json`，频道状态保存在 JSON 和派生 SQLite 索引 `data/state/tg.sqlite`。新帖子和配置范围内的旧帖子按 `post_id` 合并，评论按 `comment_id` 合并。
 
 Watch 收集一秒内的事件，对待处理帖子去重，每批每频道最多处理 20 个帖子。每批读取一次 JSON，仅有变化时原子重写一次；SQLite 仅更新变化的帖子、评论、反应和 FTS 记录。索引缺失或过期时完整重建。FloodWait 或任务取消时会保存已获取的变化。每次保存仍会重写完整 JSON 文件。
@@ -128,7 +130,7 @@ MCP 使用 stdio 和交互式 stdin（`-i`）。工具包括 `get_config_safe`�
 
 ## 本地数据与访问
 
-不要提交 `.env`、会话、私有映射、导出、媒体、分析、SQLite 状态或调度历史。保留运行目录的 `.gitkeep`。Dashboard 当前没有认证，Compose 默认在主机全部接口发布 9595 端口；请在可信本地网络使用，或绑定 `127.0.0.1:9595:9595`。`/api/config` 可读写敏感设置。`/data/` 仅提供 `raw`、`content`、`analysis`，不提供 `private`、`state`、`scheduler`。
+不要提交 `.env`、会话、私有映射、导出、媒体、分析、SQLite 状态或调度历史。保留运行目录的 `.gitkeep`。Dashboard 默认仅监听本地地址，Compose 仅在 `127.0.0.1` 发布 9595 端口。服务没有认证并信任本地程序；网络访问需要额外的访问控制。配置 API 仅报告密钥是否已设置；密钥字段留空会保留原值，删除复选框可删除原值。`/data/` 仅提供 `raw`、`content`、`analysis`，不提供 `private`、`state`、`scheduler`。
 
 ## 项目结构与开发检查
 

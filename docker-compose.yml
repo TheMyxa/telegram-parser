@@ -7,9 +7,10 @@ services:
     environment:
       TG_ENV_FILE: /workspace/.env
       TG_BOOTSTRAP_ENV: "1"
+      TG_DASHBOARD_HOST: 0.0.0.0
     command: ["dashboard"]
     ports:
-      - "9595:9595"
+      - "127.0.0.1:9595:9595"
     volumes:
       - .:/workspace
       - ./data:/app/data

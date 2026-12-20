@@ -252,6 +252,15 @@
             <h2 data-i18n="exportRun">Запуск экспорта</h2>
             <div id="exportStatus" class="status">Готово</div>
           </div>
+          <fieldset class="mode-picker">
+            <legend data-i18n="modeTitle">Как обновлять данные?</legend>
+            <div class="mode-options">
+              <label class="mode-option"><input type="radio" name="updateMode" value="once" checked><span><strong data-i18n="modeOnce">Один раз</strong><small data-i18n="modeOnceHelp">Экспорт начнётся сейчас и завершится после обработки.</small></span></label>
+              <label class="mode-option"><input type="radio" name="updateMode" value="schedule"><span><strong data-i18n="modeSchedule">По расписанию</strong><small data-i18n="modeScheduleHelp">Первый экспорт начнётся сразу, затем будет повторяться с выбранным интервалом.</small></span></label>
+              <label class="mode-option"><input type="radio" name="updateMode" value="watch"><span><strong data-i18n="modeWatch">Следить за обновлениями</strong><small data-i18n="modeWatchHelp">Watch получает события и периодически проверяет последние посты.</small></span></label>
+            </div>
+            <p id="modeDetail" class="mode-detail" aria-live="polite"></p>
+          </fieldset>
           <div class="export-grid">
             <div class="field">
               <label for="exportChannel" data-i18n="channel">Каналы</label>
@@ -268,8 +277,9 @@
             <div class="field">
               <label for="configApiHash">API Hash</label>
               <input id="configApiHash" type="password" placeholder="your_api_hash">
+              <label><input id="clearApiHash" type="checkbox"> <span data-i18n="clearSecret">Удалить сохранённый секрет</span></label>
             </div>
-            <div class="field">
+            <div class="field" id="exportFormatField">
               <label for="exportFormat" data-i18n="format">Формат</label>
               <select id="exportFormat">
                 <option value="json">JSON</option>
@@ -286,9 +296,10 @@
               <label for="configPostLimit">POST_LIMIT</label>
               <input id="configPostLimit" type="number" min="1" step="1" placeholder="500">
             </div>
-            <div class="field">
-              <label for="configIncrementalLookbackPosts">INCREMENTAL_LOOKBACK_POSTS</label>
+            <div class="field" id="lookbackField">
+              <label for="configIncrementalLookbackPosts" data-i18n="lookbackLabel">Перепроверять последних старых постов</label>
               <input id="configIncrementalLookbackPosts" type="number" min="0" step="1" placeholder="50">
+              <small data-i18n="lookbackHelp">Более старые посты вне этого окна не проверяются.</small>
             </div>
             <div class="field">
               <label for="configPostsPauseSeconds" data-i18n="postsPauseSeconds">Пауза, секунд</label>
@@ -317,6 +328,7 @@
             <div class="field">
               <label for="configPostgresPassword">Postgres password</label>
               <input id="configPostgresPassword" type="password" placeholder="password">
+              <label><input id="clearPostgresPassword" type="checkbox"> <span data-i18n="clearSecret">Удалить сохранённый секрет</span></label>
             </div>
             <div class="field">
               <label for="configPostgresTable">Postgres table</label>
@@ -333,29 +345,28 @@
             <div class="checks">
               <label><input id="exportMedia" type="checkbox"> <span data-i18n="downloadMedia">Скачать медиа</span></label>
               <label><input id="exportAnonymize" type="checkbox"> <span data-i18n="anonymization">Анонимизация</span></label>
-              <label><input id="exportIncremental" type="checkbox" checked> <span data-i18n="incremental">Инкрементально</span></label>
-              <label><input id="schedulerMode" type="checkbox"> <span data-i18n="schedulerMode">Scheduler mode</span></label>
-              <label><input id="watchMode" type="checkbox"> <span data-i18n="watchMode">Watch mode</span></label>
+              <label id="incrementalField"><input id="exportIncremental" type="checkbox" checked> <span data-i18n="incremental">Обновлять существующий архив</span></label>
             </div>
-            <div class="field">
+            <div class="field" id="schedulerIntervalField" hidden>
               <label for="schedulerInterval" data-i18n="schedulerInterval">Интервал, минут</label>
               <input id="schedulerInterval" type="number" min="1" step="1" value="60">
             </div>
-            <div class="field">
+            <div class="field" id="watchPollField" hidden>
               <label for="watchPollInterval" data-i18n="watchPollInterval">Watch poll, секунд</label>
               <input id="watchPollInterval" type="number" min="5" step="1" value="30">
             </div>
-            <div class="field">
+            <div class="field" id="watchActiveField" hidden>
               <label for="watchActivePosts" data-i18n="watchActivePosts">Watch active posts</label>
               <input id="watchActivePosts" type="number" min="1" step="1" value="20">
             </div>
             <button id="saveConfig" class="button" type="button" data-i18n="saveEnv">Сохранить .env</button>
             <button id="startExport" class="button" type="button" data-i18n="startExport">Запустить экспорт</button>
-            <button id="startScheduler" class="button" type="button" data-i18n="startScheduler">Запустить scheduler</button>
+            <button id="startScheduler" class="button" type="button" hidden data-i18n="startScheduler">Запустить расписание</button>
             <button id="stopScheduler" class="button" type="button" data-i18n="stopScheduler">Остановить scheduler</button>
-            <button id="startWatch" class="button" type="button" data-i18n="startWatch">Запустить watch</button>
+            <button id="startWatch" class="button" type="button" hidden data-i18n="startWatch">Начать наблюдение</button>
             <button id="stopWatch" class="button" type="button" data-i18n="stopWatch">Остановить watch</button>
           </div>
+          <div id="modeSummary" class="mode-summary" aria-live="polite"></div>
           <button id="resumeScheduler" type="button" hidden data-i18n="resumeScheduler">Resume saved schedule</button>
               <div id="schedulerStatus" class="scheduler-status">Scheduler не запущен</div>
           <div class="scheduler-history">

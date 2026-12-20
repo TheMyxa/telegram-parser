@@ -104,7 +104,15 @@
       exportAnonymize: document.getElementById('exportAnonymize'),
       exportIncremental: document.getElementById('exportIncremental'),
       resumeScheduler: document.getElementById('resumeScheduler'),
-      schedulerMode: document.getElementById('schedulerMode'),
+      updateModes: document.querySelectorAll('input[name="updateMode"]'),
+      modeDetail: document.getElementById('modeDetail'),
+      modeSummary: document.getElementById('modeSummary'),
+      exportFormatField: document.getElementById('exportFormatField'),
+      incrementalField: document.getElementById('incrementalField'),
+      lookbackField: document.getElementById('lookbackField'),
+      schedulerIntervalField: document.getElementById('schedulerIntervalField'),
+      watchPollField: document.getElementById('watchPollField'),
+      watchActiveField: document.getElementById('watchActiveField'),
       schedulerInterval: document.getElementById('schedulerInterval'),
       startScheduler: document.getElementById('startScheduler'),
       stopScheduler: document.getElementById('stopScheduler'),
@@ -112,7 +120,6 @@
       refreshSchedulerHistory: document.getElementById('refreshSchedulerHistory'),
       schedulerHistoryList: document.getElementById('schedulerHistoryList'),
       schedulerRunDetails: document.getElementById('schedulerRunDetails'),
-      watchMode: document.getElementById('watchMode'),
       watchPollInterval: document.getElementById('watchPollInterval'),
       watchActivePosts: document.getElementById('watchActivePosts'),
       startWatch: document.getElementById('startWatch'),
@@ -202,7 +209,17 @@
         postsPauseAfterPosts: 'Пауза каждые N постов',
         downloadMedia: 'Скачать медиа',
         anonymization: 'Анонимизация',
-        incremental: 'Инкрементально',
+        incremental: 'Обновлять существующий архив',
+        modeTitle: 'Как обновлять данные?', modeOnce: 'Один раз', modeSchedule: 'По расписанию', modeWatch: 'Следить за обновлениями',
+        modeOnceHelp: 'Экспорт начнётся сейчас и завершится после обработки.',
+        modeScheduleHelp: 'Первый экспорт начнётся сразу, затем будет повторяться с выбранным интервалом.',
+        modeWatchHelp: 'Watch получает события и периодически проверяет последние посты.',
+        modeOnceDetail: 'Повторный запуск выполняется вручную.',
+        modeScheduleDetail: 'Если экспорт ещё работает, очередной запуск пропускается. После перезапуска dashboard расписание нужно возобновить вручную; экспорт начнётся сразу.',
+        modeWatchDetail: 'Watch — длительный процесс; обновления зависят от событий Telegram и периодической проверки. Данные сохраняются в JSON-архив.',
+        lookbackLabel: 'Перепроверять последних старых постов', lookbackHelp: 'При обновлении проверяются новые комментарии и реакции. Более старые посты вне этого окна не проверяются.',
+        summaryFormat: 'Формат',
+        summaryChannel: 'Каналы', summaryMode: 'Режим', summaryInterval: 'Интервал, мин', summaryPoll: 'Проверка, сек', summaryActive: 'Последних постов', summaryArchive: 'Архив', summaryIncremental: 'Обновлять; перепроверять старых постов', summaryFull: 'Новый экспорт', summaryWatchArchive: 'JSON-архив Watch', summaryEmpty: 'не указаны',
         schedulerMode: 'Scheduler mode',
         schedulerInterval: 'Интервал, минут',
         schedulerHistory: 'История Scheduler',
@@ -219,13 +236,13 @@
         runSkipped: 'Пропущен',
         runCancelled: 'Отменен',
         watchMode: 'Watch mode',
-        watchPollInterval: 'Watch poll, секунд',
-        watchActivePosts: 'Watch active posts',
+        watchPollInterval: 'Интервал проверки, секунд',
+        watchActivePosts: 'Проверять последних постов',
         saveEnv: 'Сохранить .env',
         startExport: 'Запустить экспорт',
-        startScheduler: 'Запустить scheduler',
+        startScheduler: 'Запустить расписание',
         stopScheduler: 'Остановить scheduler',
-        startWatch: 'Запустить watch',
+        startWatch: 'Начать наблюдение',
         stopWatch: 'Остановить watch',
         resumeScheduler: '\u0412\u043e\u0437\u043e\u0431\u043d\u043e\u0432\u0438\u0442\u044c',
         schedulerRecovery: '\u0420\u0430\u0441\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u043f\u0440\u0438\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u043e. \u0412\u043e\u0437\u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 \u0441\u0440\u0430\u0437\u0443 \u0437\u0430\u043f\u0443\u0441\u0442\u0438\u0442 \u044d\u043a\u0441\u043f\u043e\u0440\u0442.',
@@ -271,6 +288,8 @@
         saveEnvProgress: 'Сохранение .env...',
         saveEnvFailed: 'Не удалось сохранить .env',
         envSaved: '.env сохранён',
+        clearSecret: 'Удалить сохранённый секрет',
+        secretSaved: 'Сохранён; оставьте пустым, чтобы не менять',
         error: 'Ошибка',
         channelRequired: 'Укажите хотя бы один канал',
         starting: 'Запуск...',
@@ -366,7 +385,17 @@
         postsPauseAfterPosts: 'Pause every N posts',
         downloadMedia: 'Download media',
         anonymization: 'Anonymization',
-        incremental: 'Incremental',
+        incremental: 'Update existing archive',
+        modeTitle: 'How should data be updated?', modeOnce: 'Once', modeSchedule: 'On a schedule', modeWatch: 'Watch for updates',
+        modeOnceHelp: 'Export starts now and stops when processing finishes.',
+        modeScheduleHelp: 'The first export starts immediately, then repeats at the selected interval.',
+        modeWatchHelp: 'Watch receives events and periodically checks recent posts.',
+        modeOnceDetail: 'Run another export manually to update the data.',
+        modeScheduleDetail: 'A run is skipped if an export is still running. After a dashboard restart, resume the schedule manually; an export starts immediately.',
+        modeWatchDetail: 'Watch is a long-running process; updates depend on Telegram events and periodic checks. Data is saved in a JSON archive.',
+        lookbackLabel: 'Older posts to recheck', lookbackHelp: 'Updates check for new comments and reactions. Older posts outside this window are not checked.',
+        summaryFormat: 'Format',
+        summaryChannel: 'Channels', summaryMode: 'Mode', summaryInterval: 'Interval, min', summaryPoll: 'Check interval, sec', summaryActive: 'Recent posts', summaryArchive: 'Archive', summaryIncremental: 'Update; older posts to recheck', summaryFull: 'New export', summaryWatchArchive: 'Watch JSON archive', summaryEmpty: 'not specified',
         schedulerMode: 'Scheduler mode',
         schedulerInterval: 'Interval, minutes',
         schedulerHistory: 'Scheduler history',
@@ -383,13 +412,13 @@
         runSkipped: 'Skipped',
         runCancelled: 'Cancelled',
         watchMode: 'Watch mode',
-        watchPollInterval: 'Watch poll, seconds',
-        watchActivePosts: 'Watch active posts',
+        watchPollInterval: 'Check interval, seconds',
+        watchActivePosts: 'Recent posts to check',
         saveEnv: 'Save .env',
         startExport: 'Start export',
-        startScheduler: 'Start scheduler',
+        startScheduler: 'Start schedule',
         stopScheduler: 'Stop scheduler',
-        startWatch: 'Start watch',
+        startWatch: 'Start watching',
         stopWatch: 'Stop watch',
         resumeScheduler: 'Resume saved schedule',
         schedulerRecovery: 'Saved schedule is paused. Resume starts an export immediately.',
@@ -435,6 +464,8 @@
         saveEnvProgress: 'Saving .env...',
         saveEnvFailed: 'Could not save .env',
         envSaved: '.env saved',
+        clearSecret: 'Delete saved secret',
+        secretSaved: 'Saved; leave blank to keep',
         error: 'Error',
         channelRequired: 'Enter at least one channel',
         starting: 'Starting...',
@@ -530,7 +561,17 @@
         postsPauseAfterPosts: '每 N 篇帖子暂停',
         downloadMedia: '下载媒体',
         anonymization: '匿名化',
-        incremental: '增量',
+        incremental: '更新现有归档',
+        modeTitle: '如何更新数据？', modeOnce: '单次', modeSchedule: '按计划', modeWatch: '持续监控更新',
+        modeOnceHelp: '立即开始导出，处理完成后停止。',
+        modeScheduleHelp: '立即开始首次导出，之后按选定间隔重复。',
+        modeWatchHelp: 'Watch 接收事件并定期检查近期帖子。',
+        modeOnceDetail: '需要更新时，请手动再次运行导出。',
+        modeScheduleDetail: '如果导出仍在运行，则跳过本次计划。重启 dashboard 后须手动恢复计划，恢复后立即开始导出。',
+        modeWatchDetail: 'Watch 是持续运行的进程；更新取决于 Telegram 事件和定期检查。数据保存在 JSON 归档中。',
+        lookbackLabel: '重新检查的旧帖子数量', lookbackHelp: '更新时会检查新评论和反应，不会检查此范围之外的旧帖子。',
+        summaryFormat: '格式',
+        summaryChannel: '频道', summaryMode: '模式', summaryInterval: '间隔（分钟）', summaryPoll: '检查间隔（秒）', summaryActive: '近期帖子数', summaryArchive: '归档', summaryIncremental: '更新；重新检查旧帖子数', summaryFull: '新导出', summaryWatchArchive: 'Watch JSON 归档', summaryEmpty: '未指定',
         schedulerMode: 'Scheduler mode',
         schedulerInterval: '间隔分钟',
         schedulerHistory: 'Scheduler 历史',
@@ -547,13 +588,13 @@
         runSkipped: '已跳过',
         runCancelled: '已取消',
         watchMode: 'Watch mode',
-        watchPollInterval: 'Watch poll 秒',
-        watchActivePosts: 'Watch active posts',
+        watchPollInterval: '检查间隔（秒）',
+        watchActivePosts: '检查近期帖子数量',
         saveEnv: '保存 .env',
         startExport: '开始导出',
-        startScheduler: '启动 scheduler',
+        startScheduler: '启动计划',
         stopScheduler: '停止 scheduler',
-        startWatch: '启动 watch',
+        startWatch: '开始监控',
         stopWatch: '停止 watch',
         resumeScheduler: '\u6062\u590d\u8ba1\u5212',
         schedulerRecovery: '\u8ba1\u5212\u5df2\u6682\u505c\u3002\u6062\u590d\u540e\u7acb\u5373\u5f00\u59cb\u5bfc\u51fa\u3002',
@@ -599,6 +640,8 @@
         saveEnvProgress: '正在保存 .env...',
         saveEnvFailed: '无法保存 .env',
         envSaved: '.env 已保存',
+        clearSecret: '删除已保存的密钥',
+        secretSaved: '已保存；留空以保留',
         error: '错误',
         channelRequired: '请输入频道',
         starting: '正在启动...',
@@ -648,7 +691,7 @@
     el.resumeScheduler.addEventListener('click', async () => {
       el.resumeScheduler.disabled = true;
       try {
-        const response = await fetch('/api/scheduler/resume', { method: 'POST' });
+        const response = await fetch('/api/scheduler/resume', { method: 'POST', headers: { 'X-TG-Request': 'dashboard' } });
         const data = await response.json();
         if (!response.ok || !data.ok) throw new Error(data.error || t('schedulerStartFailed'));
         renderSchedulerStatus(data.scheduler || {});
@@ -661,22 +704,45 @@
     el.schedulerHistoryList.addEventListener('click', handleSchedulerHistoryClick);
     el.startWatch.addEventListener('click', startWatch);
     el.stopWatch.addEventListener('click', stopWatch);
-    el.schedulerMode.addEventListener('change', () => {
-      if (!el.schedulerMode.checked && state.schedulerEnabled) {
-        stopScheduler();
-        return;
-      }
-
-      updateSchedulerControls();
+    el.updateModes.forEach((input) => input.addEventListener('change', updateModeControls));
+    [el.exportChannel, el.schedulerInterval, el.watchPollInterval, el.watchActivePosts,
+      el.exportIncremental, el.configIncrementalLookbackPosts, el.exportFormat].forEach((input) => {
+      input.addEventListener('input', updateModeControls);
+      input.addEventListener('change', updateModeControls);
     });
-    el.watchMode.addEventListener('change', () => {
-      if (!el.watchMode.checked && state.watchEnabled) {
-        stopWatch();
-        return;
-      }
 
-      updateWatchControls();
-    });
+    function updateModeControls() {
+      const mode = Array.from(el.updateModes).find((input) => input.checked)?.value || 'once';
+      const watch = mode === 'watch';
+      const schedule = mode === 'schedule';
+      el.schedulerIntervalField.hidden = !schedule;
+      el.watchPollField.hidden = !watch;
+      el.watchActiveField.hidden = !watch;
+      el.exportFormatField.hidden = watch;
+      el.incrementalField.hidden = watch;
+      el.lookbackField.hidden = watch || !el.exportIncremental.checked;
+      el.startExport.hidden = mode !== 'once';
+      el.startScheduler.hidden = !schedule;
+      el.startWatch.hidden = !watch;
+      el.modeDetail.textContent = t(watch ? 'modeWatchDetail' : schedule ? 'modeScheduleDetail' : 'modeOnceDetail');
+      const parts = [
+        `${t('summaryChannel')}: ${el.exportChannel.value.trim() || t('summaryEmpty')}`,
+        `${t('summaryMode')}: ${t(watch ? 'modeWatch' : schedule ? 'modeSchedule' : 'modeOnce')}`
+      ];
+      if (schedule) parts.push(`${t('summaryInterval')}: ${el.schedulerInterval.value || '—'}`);
+      if (watch) {
+        parts.push(`${t('summaryPoll')}: ${el.watchPollInterval.value || '—'}`);
+        parts.push(`${t('summaryActive')}: ${el.watchActivePosts.value || '—'}`);
+        parts.push(`${t('summaryArchive')}: ${t('summaryWatchArchive')}`);
+      } else {
+        parts.push(`${t('summaryFormat')}: ${el.exportFormat.value}`);
+        const archive = el.exportIncremental.checked
+          ? `${t('summaryIncremental')}: ${el.configIncrementalLookbackPosts.value || el.configIncrementalLookbackPosts.placeholder}`
+          : t('summaryFull');
+        parts.push(`${t('summaryArchive')}: ${archive}`);
+      }
+      el.modeSummary.textContent = parts.join(' · ');
+    }
 
     async function handleFile(event) {
       const file = event.target.files[0];
@@ -1115,6 +1181,7 @@
       renderLocalExports();
       updateSchedulerControls();
       updateWatchControls();
+      updateModeControls();
     }
 
     function parseExport(rawPosts) {
@@ -1953,6 +2020,12 @@
           input.value = config[key] || '';
         }
       });
+      [['API_HASH', el.configApiHash, 'clearApiHash'], ['POSTGRES_PASSWORD', el.configPostgresPassword, 'clearPostgresPassword']].forEach(([key, input, clearId]) => {
+        input.value = '';
+        input.placeholder = config[`${key}_SET`] ? t('secretSaved') : '';
+        document.getElementById(clearId).checked = false;
+      });
+      updateModeControls();
     }
 
     function collectConfigForm() {
@@ -1964,6 +2037,9 @@
         }
       });
 
+      config.clear_secrets = [];
+      if (document.getElementById('clearApiHash').checked) config.clear_secrets.push('API_HASH');
+      if (document.getElementById('clearPostgresPassword').checked) config.clear_secrets.push('POSTGRES_PASSWORD');
       return config;
     }
 
@@ -1975,7 +2051,7 @@
         const response = await fetch('/api/config', {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json', 'X-TG-Request': 'dashboard'
           },
           body: JSON.stringify(collectConfigForm())
         });
@@ -2022,7 +2098,7 @@
         const response = await fetch('/api/export/start', {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json', 'X-TG-Request': 'dashboard'
           },
           body: JSON.stringify(payload)
         });
@@ -2062,7 +2138,7 @@
         const response = await fetch('/api/scheduler/start', {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json', 'X-TG-Request': 'dashboard'
           },
           body: JSON.stringify(payload)
         });
@@ -2078,7 +2154,6 @@
         pollSchedulerStatus();
       } catch (error) {
         el.schedulerStatus.textContent = `${t('error')}: ${error.message}`;
-        el.schedulerMode.checked = false;
         updateSchedulerControls();
       }
     }
@@ -2088,7 +2163,7 @@
 
       try {
         const response = await fetch('/api/scheduler/stop', {
-          method: 'POST'
+          method: 'POST', headers: { 'X-TG-Request': 'dashboard' }
         });
         const data = await response.json();
 
@@ -2130,7 +2205,6 @@
 
       el.resumeScheduler.hidden = enabled || !data.saved_settings;
       state.schedulerEnabled = enabled;
-      el.schedulerMode.checked = enabled;
 
       if (!enabled) {
         el.schedulerStatus.textContent = data.recovery_error || (data.saved_settings ? `${t('schedulerRecovery')} ${data.saved_settings.channel} / ${data.saved_settings.interval_minutes} min` : t('schedulerNotStarted'));
@@ -2140,6 +2214,7 @@
 
       if (data.interval_minutes) {
         el.schedulerInterval.value = data.interval_minutes;
+        updateModeControls();
       }
 
       parts.push(`${t('schedulerRunning')}: ${data.channels || '-'}`);
@@ -2337,7 +2412,7 @@
         const response = await fetch('/api/watch/start', {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json', 'X-TG-Request': 'dashboard'
           },
           body: JSON.stringify(payload)
         });
@@ -2351,7 +2426,6 @@
         pollWatchStatus();
       } catch (error) {
         el.watchStatus.textContent = `${t('error')}: ${error.message}`;
-        el.watchMode.checked = false;
         updateWatchControls();
       }
     }
@@ -2361,7 +2435,7 @@
 
       try {
         const response = await fetch('/api/watch/stop', {
-          method: 'POST'
+          method: 'POST', headers: { 'X-TG-Request': 'dashboard' }
         });
         const data = await response.json();
 
@@ -2401,7 +2475,6 @@
       const parts = [];
 
       state.watchEnabled = running;
-      el.watchMode.checked = running;
 
       if (!running) {
         el.watchStatus.textContent = data.returncode === null || data.returncode === undefined
@@ -2826,6 +2899,7 @@
     renderAll();
     updateSchedulerControls();
     updateWatchControls();
+    updateModeControls();
     loadAppVersion();
     loadServerConfig();
     loadLocalExports();

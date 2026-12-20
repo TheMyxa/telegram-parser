@@ -2,6 +2,7 @@
 from errors import ApplicationError
 from api.error_handling import http_errors
 import json
+import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlparse
 from services.paths import (
@@ -14,6 +15,7 @@ from services.configuration import (
     ensure_env_file,
     read_config,
     save_config_values,
+    public_config,
 )
 from services.processes import (
     start_export_job,
@@ -45,13 +47,31 @@ from services.dashboard_exports import (
     get_export_period_compare,
 )
 
-HOST = "0.0.0.0"
+HOST = os.getenv("TG_DASHBOARD_HOST", "127.0.0.1")
 PORT = 9595
 
 
 class DashboardHandler(SimpleHTTPRequestHandler):
+    def local_request_allowed(self):
+        host = self.headers.get("Host", "")
+        try:
+            parsed = urlparse("http://" + host)
+            valid_host = parsed.hostname in {"localhost", "127.0.0.1", "::1"} and parsed.port == self.server.server_port
+            valid_host = valid_host and not parsed.username and not parsed.password and not parsed.path and not parsed.query and not parsed.fragment
+        except ValueError:
+            valid_host = False
+        if not valid_host:
+            return False
+        origin = self.headers.get("Origin")
+        if origin and origin != "http://" + host:
+            return False
+        return True
+
     @http_errors
     def do_GET(self):
+        if not self.local_request_allowed():
+            self.send_json({"ok": False, "error": "Forbidden host or origin"}, status=403)
+            return
         parsed = urlparse(self.path)
         path = unquote(parsed.path)
 
@@ -68,7 +88,7 @@ class DashboardHandler(SimpleHTTPRequestHandler):
             return
 
         if path == "/api/config":
-            self.send_json(read_config())
+            self.send_json(public_config(read_config()))
             return
 
         if path == "/api/version":
@@ -207,6 +227,9 @@ class DashboardHandler(SimpleHTTPRequestHandler):
 
     @http_errors
     def do_POST(self):
+        if not self.local_request_allowed() or self.headers.get("X-TG-Request") != "dashboard":
+            self.send_json({"ok": False, "error": "Forbidden request"}, status=403)
+            return
         parsed = urlparse(self.path)
         path = unquote(parsed.path)
 
@@ -290,7 +313,7 @@ class DashboardHandler(SimpleHTTPRequestHandler):
             self.send_json({"ok": False, "error": f"Cannot write .env: {e}"}, status=500)
             return
 
-        self.send_json({"ok": True, "config": config})
+        self.send_json({"ok": True, "config": public_config(config)})
 
     def start_scheduler(self):
         try:

@@ -4,9 +4,13 @@
 
 The dashboard listens on port `9595`. Endpoints below are implemented in
 `api/web_server.py`; application logic is in `services/`. Responses are JSON
-unless a static file is requested. The server has no authentication: `/api/config`
-contains sensitive values and mutation endpoints can start real Telegram work.
-Use trusted local access; a deployment beyond that needs its own access control.
+unless a static file is requested. The server has no authentication and is intended
+for local access only. It accepts localhost Host headers and matching Origin headers;
+POST requests require `X-TG-Request: dashboard`. These checks mitigate browser
+cross-origin requests, but do not authenticate other local programs.
+`GET /api/config` returns `API_HASH_SET` and `POSTGRES_PASSWORD_SET` booleans rather
+than secret values. Empty secret fields preserve existing values; to remove one,
+POST `clear_secrets` with its key (for example, `{"clear_secrets":["API_HASH"]}`).
 
 ## Configuration and exports
 
