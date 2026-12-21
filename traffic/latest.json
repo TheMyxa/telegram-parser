@@ -1,23 +1,23 @@
 {
   "repository": "TheMyxa/telegram-parser",
-  "collected_at": "2026-12-20T12:43:08.356824+00:00",
+  "collected_at": "2026-12-21T15:54:21.021855+00:00",
   "period": "last_14_days",
   "views": {
-    "count": 240,
-    "uniques": 143
+    "count": 255,
+    "uniques": 150
   },
   "clones": {
-    "count": 270,
-    "uniques": 160
+    "count": 278,
+    "uniques": 166
   },
   "top_referrers": [
     {
-      "referrer": "github.com",
-      "count": 20,
-      "uniques": 15
+      "referrer": "habr.com",
+      "count": 22,
+      "uniques": 16
     },
     {
-      "referrer": "habr.com",
+      "referrer": "github.com",
       "count": 19,
       "uniques": 14
     },
@@ -51,19 +51,37 @@
     {
       "path": "/TheMyxa/telegram-parser",
       "title": "Overview",
-      "count": 186,
-      "uniques": 137
-    },
-    {
-      "path": "/TheMyxa/telegram-parser/blob/master/README_ru.md",
-      "title": "/blob/master/README_ru.md",
-      "count": 9,
-      "uniques": 8
+      "count": 198,
+      "uniques": 144
     },
     {
       "path": "/TheMyxa/telegram-parser/stargazers",
       "title": "/stargazers",
       "count": 8,
+      "uniques": 1
+    },
+    {
+      "path": "/TheMyxa/telegram-parser/blob/master/README_ru.md",
+      "title": "/blob/master/README_ru.md",
+      "count": 7,
+      "uniques": 6
+    },
+    {
+      "path": "/TheMyxa/telegram-parser/blob/star-history/assets/star-history-dark.svg",
+      "title": "/blob/star-history/assets/star-history-dark.svg",
+      "count": 6,
+      "uniques": 1
+    },
+    {
+      "path": "/TheMyxa/telegram-parser/tree/star-history",
+      "title": "/tree/star-history",
+      "count": 6,
+      "uniques": 1
+    },
+    {
+      "path": "/TheMyxa/telegram-parser/tree/star-history/assets",
+      "title": "/tree/star-history/assets",
+      "count": 6,
       "uniques": 1
     },
     {
@@ -73,40 +91,22 @@
       "uniques": 2
     },
     {
-      "path": "/TheMyxa/telegram-parser/blob/star-history/assets/star-history-dark.svg",
-      "title": "/blob/star-history/assets/star-history-dark.svg",
-      "count": 5,
-      "uniques": 1
-    },
-    {
-      "path": "/TheMyxa/telegram-parser/tree/star-history",
-      "title": "/tree/star-history",
-      "count": 5,
-      "uniques": 1
-    },
-    {
-      "path": "/TheMyxa/telegram-parser/tree/star-history/assets",
-      "title": "/tree/star-history/assets",
-      "count": 5,
-      "uniques": 1
-    },
-    {
       "path": "/TheMyxa/telegram-parser/blob/master/docs/screenshots/dashboard.png",
       "title": "/blob/master/docs/screenshots/dashboard.png",
       "count": 3,
       "uniques": 3
     },
     {
+      "path": "/TheMyxa/telegram-parser/graphs/traffic",
+      "title": "/graphs/traffic",
+      "count": 3,
+      "uniques": 1
+    },
+    {
       "path": "/TheMyxa/telegram-parser/releases",
       "title": "/releases",
       "count": 2,
       "uniques": 2
-    },
-    {
-      "path": "/TheMyxa/telegram-parser/graphs/traffic",
-      "title": "/graphs/traffic",
-      "count": 2,
-      "uniques": 1
     }
   ]
 }
