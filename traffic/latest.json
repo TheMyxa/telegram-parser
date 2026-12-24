@@ -1,25 +1,25 @@
 {
   "repository": "TheMyxa/telegram-parser",
-  "collected_at": "2026-12-23T14:09:21.494938+00:00",
+  "collected_at": "2026-12-24T14:11:11.029368+00:00",
   "period": "last_14_days",
   "views": {
-    "count": 240,
-    "uniques": 148
+    "count": 273,
+    "uniques": 170
   },
   "clones": {
-    "count": 287,
-    "uniques": 172
+    "count": 284,
+    "uniques": 171
   },
   "top_referrers": [
     {
       "referrer": "habr.com",
-      "count": 26,
-      "uniques": 18
+      "count": 28,
+      "uniques": 20
     },
     {
       "referrer": "github.com",
-      "count": 19,
-      "uniques": 15
+      "count": 20,
+      "uniques": 16
     },
     {
       "referrer": "chatgpt.com",
@@ -28,8 +28,8 @@
     },
     {
       "referrer": "Google",
-      "count": 4,
-      "uniques": 2
+      "count": 5,
+      "uniques": 3
     },
     {
       "referrer": "yandex.ru",
@@ -51,18 +51,24 @@
     {
       "path": "/TheMyxa/telegram-parser",
       "title": "Overview",
-      "count": 195,
-      "uniques": 140
-    },
-    {
-      "path": "/TheMyxa/telegram-parser/blob/master/README_ru.md",
-      "title": "/blob/master/README_ru.md",
-      "count": 7,
-      "uniques": 6
+      "count": 220,
+      "uniques": 163
     },
     {
       "path": "/themyxa/telegram-parser",
       "title": "Overview",
+      "count": 6,
+      "uniques": 3
+    },
+    {
+      "path": "/TheMyxa/telegram-parser/blob/master/README_ru.md",
+      "title": "/blob/master/README_ru.md",
+      "count": 5,
+      "uniques": 5
+    },
+    {
+      "path": "/TheMyxa/telegram-parser/blob/master/README_cn.md",
+      "title": "/blob/master/README_cn.md",
       "count": 5,
       "uniques": 2
     },
@@ -91,22 +97,16 @@
       "uniques": 1
     },
     {
+      "path": "/TheMyxa/telegram-parser/blob/master/docs/screenshots/posts.png",
+      "title": "/blob/master/docs/screenshots/posts.png",
+      "count": 3,
+      "uniques": 3
+    },
+    {
       "path": "/TheMyxa/telegram-parser/graphs/traffic",
       "title": "/graphs/traffic",
       "count": 3,
       "uniques": 1
-    },
-    {
-      "path": "/TheMyxa/telegram-parser/pulse",
-      "title": "/pulse",
-      "count": 3,
-      "uniques": 1
-    },
-    {
-      "path": "/TheMyxa/telegram-parser/releases",
-      "title": "/releases",
-      "count": 2,
-      "uniques": 2
     }
   ]
 }
