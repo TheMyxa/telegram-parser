@@ -1,14 +1,14 @@
 {
   "repository": "TheMyxa/telegram-parser",
-  "collected_at": "2026-12-25T14:08:20.225525+00:00",
+  "collected_at": "2026-12-26T13:32:20.655480+00:00",
   "period": "last_14_days",
   "views": {
-    "count": 263,
-    "uniques": 162
+    "count": 266,
+    "uniques": 163
   },
   "clones": {
-    "count": 300,
-    "uniques": 179
+    "count": 302,
+    "uniques": 184
   },
   "top_referrers": [
     {
@@ -18,13 +18,13 @@
     },
     {
       "referrer": "github.com",
-      "count": 20,
-      "uniques": 16
+      "count": 18,
+      "uniques": 14
     },
     {
       "referrer": "chatgpt.com",
       "count": 9,
-      "uniques": 7
+      "uniques": 6
     },
     {
       "referrer": "Google",
@@ -51,8 +51,8 @@
     {
       "path": "/TheMyxa/telegram-parser",
       "title": "Overview",
-      "count": 210,
-      "uniques": 155
+      "count": 215,
+      "uniques": 157
     },
     {
       "path": "/themyxa/telegram-parser",
