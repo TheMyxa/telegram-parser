@@ -1,14 +1,14 @@
 {
   "repository": "TheMyxa/telegram-parser",
-  "collected_at": "2026-12-28T17:02:41.603406+00:00",
+  "collected_at": "2026-12-29T15:16:49.678830+00:00",
   "period": "last_14_days",
   "views": {
-    "count": 263,
-    "uniques": 160
+    "count": 237,
+    "uniques": 151
   },
   "clones": {
-    "count": 312,
-    "uniques": 183
+    "count": 317,
+    "uniques": 186
   },
   "top_referrers": [
     {
@@ -18,12 +18,12 @@
     },
     {
       "referrer": "github.com",
-      "count": 14,
-      "uniques": 11
+      "count": 10,
+      "uniques": 8
     },
     {
       "referrer": "chatgpt.com",
-      "count": 9,
+      "count": 10,
       "uniques": 6
     },
     {
@@ -37,11 +37,6 @@
       "uniques": 1
     },
     {
-      "referrer": "perplexity.ai",
-      "count": 1,
-      "uniques": 1
-    },
-    {
       "referrer": "ya.ru",
       "count": 1,
       "uniques": 1
@@ -51,8 +46,8 @@
     {
       "path": "/TheMyxa/telegram-parser",
       "title": "Overview",
-      "count": 215,
-      "uniques": 154
+      "count": 200,
+      "uniques": 145
     },
     {
       "path": "/themyxa/telegram-parser",
@@ -61,34 +56,16 @@
       "uniques": 3
     },
     {
-      "path": "/TheMyxa/telegram-parser/blob/master/README_ru.md",
-      "title": "/blob/master/README_ru.md",
-      "count": 5,
-      "uniques": 5
-    },
-    {
       "path": "/TheMyxa/telegram-parser/blob/master/README_cn.md",
       "title": "/blob/master/README_cn.md",
       "count": 5,
       "uniques": 2
     },
     {
-      "path": "/TheMyxa/telegram-parser/tree/star-history",
-      "title": "/tree/star-history",
+      "path": "/TheMyxa/telegram-parser/blob/master/README_ru.md",
+      "title": "/blob/master/README_ru.md",
       "count": 4,
-      "uniques": 1
-    },
-    {
-      "path": "/TheMyxa/telegram-parser/tree/star-history/assets",
-      "title": "/tree/star-history/assets",
-      "count": 4,
-      "uniques": 1
-    },
-    {
-      "path": "/TheMyxa/telegram-parser/blob/master/docs/screenshots/dashboard.png",
-      "title": "/blob/master/docs/screenshots/dashboard.png",
-      "count": 3,
-      "uniques": 3
+      "uniques": 4
     },
     {
       "path": "/TheMyxa/telegram-parser/blob/master/docs/screenshots/posts.png",
@@ -103,9 +80,27 @@
       "uniques": 3
     },
     {
+      "path": "/TheMyxa/telegram-parser/releases",
+      "title": "/releases",
+      "count": 2,
+      "uniques": 2
+    },
+    {
+      "path": "/TheMyxa/telegram-parser/blob/master/docs/screenshots.md",
+      "title": "/blob/master/docs/screenshots.md",
+      "count": 2,
+      "uniques": 1
+    },
+    {
       "path": "/TheMyxa/telegram-parser/blob/star-history/assets/star-history-dark.svg",
       "title": "/blob/star-history/assets/star-history-dark.svg",
-      "count": 3,
+      "count": 2,
+      "uniques": 1
+    },
+    {
+      "path": "/TheMyxa/telegram-parser/graphs/traffic",
+      "title": "/graphs/traffic",
+      "count": 2,
       "uniques": 1
     }
   ]
