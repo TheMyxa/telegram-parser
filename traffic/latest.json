@@ -1,30 +1,30 @@
 {
   "repository": "TheMyxa/telegram-parser",
-  "collected_at": "2026-12-30T14:35:49.951863+00:00",
+  "collected_at": "2026-12-31T14:46:44.147699+00:00",
   "period": "last_14_days",
   "views": {
-    "count": 251,
-    "uniques": 158
+    "count": 264,
+    "uniques": 160
   },
   "clones": {
-    "count": 314,
-    "uniques": 182
+    "count": 323,
+    "uniques": 188
   },
   "top_referrers": [
     {
       "referrer": "habr.com",
-      "count": 26,
-      "uniques": 18
-    },
-    {
-      "referrer": "chatgpt.com",
-      "count": 11,
-      "uniques": 6
+      "count": 25,
+      "uniques": 17
     },
     {
       "referrer": "github.com",
       "count": 10,
-      "uniques": 8
+      "uniques": 9
+    },
+    {
+      "referrer": "chatgpt.com",
+      "count": 10,
+      "uniques": 5
     },
     {
       "referrer": "Google",
@@ -46,8 +46,14 @@
     {
       "path": "/TheMyxa/telegram-parser",
       "title": "Overview",
-      "count": 213,
-      "uniques": 152
+      "count": 220,
+      "uniques": 154
+    },
+    {
+      "path": "/TheMyxa/telegram-parser/releases/tag/3.0.1",
+      "title": "/releases/tag/3.0.1",
+      "count": 6,
+      "uniques": 6
     },
     {
       "path": "/themyxa/telegram-parser",
@@ -56,22 +62,28 @@
       "uniques": 3
     },
     {
-      "path": "/TheMyxa/telegram-parser/releases/tag/3.0.1",
-      "title": "/releases/tag/3.0.1",
+      "path": "/TheMyxa/telegram-parser/blob/master/README_ru.md",
+      "title": "/blob/master/README_ru.md",
       "count": 5,
-      "uniques": 5
+      "uniques": 4
     },
     {
       "path": "/TheMyxa/telegram-parser/blob/master/README_cn.md",
       "title": "/blob/master/README_cn.md",
-      "count": 5,
-      "uniques": 2
+      "count": 4,
+      "uniques": 1
     },
     {
-      "path": "/TheMyxa/telegram-parser/blob/master/README_ru.md",
-      "title": "/blob/master/README_ru.md",
-      "count": 3,
-      "uniques": 3
+      "path": "/TheMyxa/telegram-parser/graphs/traffic",
+      "title": "/graphs/traffic",
+      "count": 4,
+      "uniques": 1
+    },
+    {
+      "path": "/TheMyxa/telegram-parser/pulse",
+      "title": "/pulse",
+      "count": 4,
+      "uniques": 1
     },
     {
       "path": "/TheMyxa/telegram-parser/blob/master/docs/screenshots/posts.png",
@@ -88,18 +100,6 @@
     {
       "path": "/TheMyxa/telegram-parser/blob/master/docs/screenshots.md",
       "title": "/blob/master/docs/screenshots.md",
-      "count": 2,
-      "uniques": 1
-    },
-    {
-      "path": "/TheMyxa/telegram-parser/blob/star-history/assets/star-history-dark.svg",
-      "title": "/blob/star-history/assets/star-history-dark.svg",
-      "count": 2,
-      "uniques": 1
-    },
-    {
-      "path": "/TheMyxa/telegram-parser/graphs/traffic",
-      "title": "/graphs/traffic",
       "count": 2,
       "uniques": 1
     }
