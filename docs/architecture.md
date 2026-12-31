@@ -63,11 +63,11 @@ from an anonymized export. See [pseudonyms](anonymization.md), [API](api.md) and
   channel archive/state paths before client creation, holding them through disconnect.
   Conflicts fail immediately. Sidecar files remain; OS locks release on process exit.
   External clients and distributed filesystems are outside this coordination contract.
-- JSON writes use a fixed temporary filename; the JSON archive is still rewritten
-  in full per changed batch. SQLite partial updates reduce indexing work, not
-  the serialization cost of an individual JSON write.
-- SQLite connections initialize the schema on opening; their transaction context
-  does not itself guarantee connection closure.
+- The JSON archive is still rewritten in full per changed batch. SQLite partial
+  updates reduce indexing work, not the serialization cost of an individual JSON
+  write. Unique temporary files prevent collisions but do not coordinate concurrent
+  writers; the last replacement wins.
+- SQLite connections initialize the schema on opening.
 - Private pseudonym-map locking waits synchronously and stale locks require
   manual recovery after checking active writers. Maps are not encrypted.
 - Dashboard defaults to loopback (Compose publishes only on host loopback) and has

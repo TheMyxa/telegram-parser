@@ -2,6 +2,7 @@ from errors import index_operation
 import json
 import sqlite3
 import time
+from contextlib import contextmanager
 from datetime import datetime, time as datetime_time, timedelta, timezone
 from pathlib import Path
 
@@ -9,15 +10,20 @@ from pathlib import Path
 DB_PATH = Path("data/state/tg.sqlite")
 
 
+@contextmanager
 def connect(db_path=DB_PATH):
     path = Path(db_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(path)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON")
-    conn.execute("PRAGMA journal_mode = WAL")
-    init_db(conn)
-    return conn
+    try:
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA foreign_keys = ON")
+        conn.execute("PRAGMA journal_mode = WAL")
+        init_db(conn)
+        with conn:
+            yield conn
+    finally:
+        conn.close()
 
 
 def init_db(conn):
